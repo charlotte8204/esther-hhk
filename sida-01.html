@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sida 1 – Välkommen & välj ditt spår | Dina pengar & dina rättigheter</title>
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --bg-kort: #FFFFFF;
+    --text: #3D3D3D;
+    --text-muted: #6B6B6B;
+    --accent: #7BA7A7;
+    --accent-dark: #6B9797;
+    --accent-2: #B5C9A1;
+    --kant: #E0DDD5;
+    --fokus: #E8F0E8;
+    --fel: #C4956A;
+    --ok: #8FB590;
+    --font: Verdana, "Segoe UI", sans-serif;
+    --r: 12px;
+    --sh: 0 1px 3px rgba(0,0,0,.06);
+    --dur: 150ms;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr 240px;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  @media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { order: 2; }
+    .main { order: 1; }
+  }
+
+  .sidebar {
+    background: var(--bg-kort);
+    border: 1px solid var(--kant);
+    border-radius: var(--r);
+    padding: 20px;
+    box-shadow: var(--sh);
+    height: fit-content;
+    position: sticky;
+    top: 24px;
+  }
+  .sidebar h3 {
+    font-size: 14px;
+    margin: 0 0 12px 0;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .sidlista { list-style: none; margin: 0; padding: 0; }
+  .sidlista li {
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background var(--dur) ease-in-out;
+  }
+  .sidlista li a { color: var(--text); text-decoration: none; flex: 1; }
+  .sidlista li:hover { background: var(--fokus); }
+  .sidlista li.aktiv {
+    background: var(--fokus);
+    border-left: 3px solid var(--accent);
+    font-weight: bold;
+  }
+  .status-ikon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--kant);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+  }
+  .status-ikon.klar { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .status-ikon.pagar { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .status-ikon.bokmarke { background: var(--fel); color: #fff; border-color: var(--fel); }
+
+  .main {
+    background: var(--bg-kort);
+    border: 1px solid var(--kant);
+    border-radius: var(--r);
+    padding: 24px;
+    box-shadow: var(--sh);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .main h1 {
+    font-size: 22px;
+    margin: 0 0 8px 0;
+    color: var(--text);
+  }
+  .main h2 {
+    font-size: 18px;
+    margin: 32px 0 12px 0;
+    color: var(--text);
+  }
+  .sidnummer {
+    display: inline-block;
+    background: var(--fokus);
+    color: var(--accent-dark);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  p { margin: 0 0 16px 0; max-width: 60ch; }
+  strong { color: var(--accent-dark); }
+
+  .mal-box {
+    background: var(--fokus);
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 20px 0 32px 0;
+  }
+  .mal-box p { margin: 0; }
+  .mal-box .mal-rubrik {
+    font-size: 13px;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+
+  .info-box {
+    background: #FFFBF4;
+    border: 1px solid var(--kant);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .info-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .info-box ul { margin: 6px 0 0 0; padding-left: 20px; }
+  .info-box li { margin-bottom: 4px; font-size: 14px; }
+
+  /* Kontextval-kort */
+  .kontextval {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  @media (min-width: 600px) {
+    .kontextval { grid-template-columns: repeat(3, 1fr); }
+  }
+  .kontextkort {
+    background: var(--bg-kort);
+    border: 2px solid var(--kant);
+    border-radius: var(--r);
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--dur) ease-in-out;
+    font-family: var(--font);
+    font-size: 15px;
+    color: var(--text);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .kontextkort .ikon { font-size: 36px; }
+  .kontextkort:hover { border-color: var(--accent); background: var(--fokus); }
+  .kontextkort:focus-visible { border-color: var(--accent); }
+  .kontextkort.vald {
+    border-color: var(--ok);
+    background: #F0F6F0;
+    font-weight: bold;
+  }
+  .kontextkort.vald::after {
+    content: "✓ Valt";
+    font-size: 12px;
+    color: var(--ok);
+    font-weight: bold;
+  }
+
+  .feedback {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+    font-size: 14px;
+    min-height: 1.5em;
+    transition: opacity var(--dur) ease-in-out;
+  }
+  .feedback.ok { background: #F0F6F0; border-left: 4px solid var(--ok); color: #4F6B4F; }
+  .feedback:empty { display: none; }
+
+  /* Knappar */
+  .knapprad {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--kant);
+  }
+  .knapp {
+    border: none;
+    border-radius: 20px;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    min-height: 44px;
+    min-width: 44px;
+    transition: background var(--dur) ease-in-out;
+  }
+  .knapp:hover { background: var(--accent-dark); }
+  .knapp:disabled {
+    background: var(--kant);
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+  .knapp.sekundar {
+    background: transparent;
+    color: var(--accent-dark);
+    border: 1.5px solid var(--accent);
+  }
+  .knapp.sekundar:hover { background: var(--fokus); }
+
+  /* Höger sidebar */
+  .tips-box {
+    background: var(--fokus);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .tips-box strong { display: block; margin-bottom: 4px; font-size: 13px; }
+  .poang {
+    background: var(--bg-kort);
+    border: 1px solid var(--kant);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 16px;
+    text-align: center;
+  }
+  .poang-siffra {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent-dark);
+  }
+  .poang-text {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .progress-vaag {
+    margin-top: 10px;
+    height: 8px;
+    background: var(--kant);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fyll {
+    height: 100%;
+    background: var(--ok);
+    transition: width var(--dur) ease-in-out;
+  }
+  .nu-sedan {
+    background: var(--bg-kort);
+    border: 1px solid var(--kant);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+  .nu-sedan .rad { margin-bottom: 6px; }
+  .nu-sedan .rad strong { color: var(--accent-dark); display: inline-block; width: 54px; }
+
+  /* Paus-modal */
+  .modal-bakgrund {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(61,61,61,0.55);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-bakgrund.open { display: flex; }
+  .modal {
+    background: var(--bg-kort);
+    border-radius: var(--r);
+    padding: 28px;
+    max-width: 460px;
+    width: 100%;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15);
+  }
+  .modal h2 { margin: 0 0 16px 0; }
+  .modal p { margin: 0 0 20px 0; }
+
+  .liten-text { font-size: 13px; color: var(--text-muted); }
+  .rensa-rad { margin-top: 20px; text-align: center; }
+  .rensa-lank {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Vänster sidebar: sidöversikt -->
+  <aside class="sidebar" aria-label="Sidöversikt">
+    <h3>Din resa</h3>
+    <ul class="sidlista" id="sidlista"></ul>
+    <div class="rensa-rad">
+      <button class="rensa-lank" onclick="rensaHistorik()" aria-label="Rensa all historik för den här modulen">Rensa historik</button>
+    </div>
+  </aside>
+
+  <!-- Huvudinnehåll -->
+  <main class="main" id="main" aria-labelledby="huvudrubrik">
+    <span class="sidnummer">Sida 1 av 13 · Start</span>
+    <h1 id="huvudrubrik">Välkommen! Vi börjar med ditt spår 🛤️</h1>
+
+    <div class="mal-box">
+      <div class="mal-rubrik">Efter den här sidan kan du</div>
+      <p>…veta vad modulen handlar om och ha valt vilken värld vi räknar exempel i.</p>
+    </div>
+
+    <p>Hej Esther! I den här modulen lär du dig <strong>vad du har rätt till när du köper något</strong> — både i butik och på nätet. Det är kunskap som hjälper dig redan nu när du handlar smink, snacks eller skidutrustning, och ännu mer när du börjar shoppa själv online.</p>
+
+    <p>Vi tar det <strong>lugnt, ett steg i taget</strong>. Varje sida är kort. Om du fastnar kan du alltid gå vidare och komma tillbaka senare — inget försvinner.</p>
+
+    <!-- Förklaring av färgkodning (endast första sidan, §6.2) -->
+    <div class="info-box" aria-label="Så fungerar symbolerna">
+      <h3>🎨 Så fungerar symbolerna</h3>
+      <ul>
+        <li><span class="status-ikon" aria-hidden="true"></span> Ej påbörjad sida</li>
+        <li><span class="status-ikon pagar" aria-hidden="true">•</span> Sidan du är på nu</li>
+        <li><span class="status-ikon klar" aria-hidden="true">✓</span> Klar — bra jobbat!</li>
+        <li><span class="status-ikon bokmarke" aria-hidden="true">📌</span> Sparad — du kan komma tillbaka</li>
+        <li>⏸️ Pausknappen finns alltid uppe till höger</li>
+      </ul>
+    </div>
+
+    <h2>Välj vilken värld vi räknar i</h2>
+    <p>Du väljer själv! Matten och reglerna är desamma — bara exemplen ser olika ut. Du kan byta senare om du vill.</p>
+
+    <div class="kontextval" role="group" aria-label="Välj din kontext">
+      <button class="kontextkort" data-val="smink" aria-label="Välj kontext: smink och skönhet">
+        <span class="ikon" aria-hidden="true">💄</span>
+        <span>Smink & skönhet</span>
+      </button>
+      <button class="kontextkort" data-val="skidor" aria-label="Välj kontext: alpin skidåkning">
+        <span class="ikon" aria-hidden="true">🎿</span>
+        <span>Alpin skidåkning</span>
+      </button>
+      <button class="kontextkort" data-val="tiktok" aria-label="Välj kontext: TikTok-recept">
+        <span class="ikon" aria-hidden="true">🍝</span>
+        <span>TikTok-recept</span>
+      </button>
+    </div>
+
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+    <div class="knapprad">
+      <span class="liten-text">Tryck på ett kort för att välja ditt spår.</span>
+      <button class="knapp" id="nastaBtn" disabled aria-label="Gå till nästa sida">Nästa →</button>
+    </div>
+
+    <p class="liten-text" style="margin-top: 28px;">Du jobbar själv. Det finns ingen tidspress. Pengarna och tiden är bara exempel — du behöver inte räkna något den här sidan.</p>
+  </main>
+
+  <!-- Höger sidebar -->
+  <aside class="sidebar" aria-label="Verktyg och information">
+    <h3>Dina verktyg</h3>
+    <button class="knapp sekundar" style="width: 100%;" onclick="oppnaPaus()" aria-label="Ta en paus">⏸️ Pausa</button>
+
+    <div class="poang" aria-live="polite">
+      <div class="poang-siffra" id="poangSiffra">0</div>
+      <div class="poang-text">poäng i dag</div>
+      <div class="progress-vaag" aria-label="Progress"><div class="progress-fyll" id="progressFyll" style="width: 8%;"></div></div>
+    </div>
+
+    <div class="nu-sedan">
+      <div class="rad"><strong>Nu:</strong> Välj ditt spår</div>
+      <div class="rad"><strong>Sedan:</strong> Öppet köp &amp; bytesrätt</div>
+    </div>
+
+    <div class="tips-box">
+      <strong>💡 Tips</strong>
+      Ha gärna papper och penna bredvid dig — du kommer behöva dem längre fram.
+    </div>
+  </aside>
+</div>
+
+<!-- Pausmodal -->
+<div class="modal-bakgrund" id="pausModal" role="dialog" aria-modal="true" aria-labelledby="pausTitel">
+  <div class="modal">
+    <h2 id="pausTitel">⏸️ Ta en paus</h2>
+    <p>Bra! Välj vad du vill göra under din paus:</p>
+    <div style="display: grid; gap: 10px; margin-bottom: 20px;">
+      <button class="knapp sekundar" onclick="startaPaus('quiz')">🧠 Klurig gåta (30 sek)</button>
+      <button class="knapp sekundar" onclick="startaPaus('rorelse')">🤸 Rörelse (30 sek)</button>
+      <button class="knapp sekundar" onclick="startaPaus('andning')">🌬️ Djupandning (30 sek)</button>
+    </div>
+    <div id="pausInnehall" style="min-height: 60px; margin-bottom: 16px;"></div>
+    <div style="text-align: right;">
+      <button class="knapp" onclick="stangPaus()">Jag är tillbaka</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PREFIX = "esther-hkk-ekonomi-v2-";
+  const SIDA = 1;
+
+  const sidor = [
+    { n: 1, titel: "Välkommen & välj spår", href: "sida-01.html" },
+    { n: 2, titel: "Öppet köp ≠ Bytesrätt", href: "sida-02.html" },
+    { n: 3, titel: "Därför sparar jag kvitton", href: "sida-03.html" },
+    { n: 4, titel: "Fel på varan – reklamera", href: "sida-04.html" },
+    { n: 5, titel: "PAUS", href: "sida-05.html", paus: true },
+    { n: 6, titel: "Ångerrätten – 14 dagar", href: "sida-06.html" },
+    { n: 7, titel: "När gäller inte ångerrätten?", href: "sida-07.html" },
+    { n: 8, titel: "Säker betalning online", href: "sida-08.html" },
+    { n: 9, titel: "Jämför betalningssätt", href: "sida-09.html" },
+    { n: 10, titel: "PAUS", href: "sida-10.html", paus: true },
+    { n: 11, titel: "ARN – när summan är stor", href: "sida-11.html" },
+    { n: 12, titel: "Stulet kort eller mobil", href: "sida-12.html" },
+    { n: 13, titel: "Skriv själv", href: "sida-13.html" }
+  ];
+
+  // Bygg sidlista
+  function byggSidlista() {
+    const ul = document.getElementById("sidlista");
+    sidor.forEach(s => {
+      const status = hamtaStatus(s.n);
+      const li = document.createElement("li");
+      if (s.n === SIDA) li.classList.add("aktiv");
+      const ikon = document.createElement("span");
+      ikon.className = "status-ikon";
+      ikon.setAttribute("aria-hidden", "true");
+      if (status === "klar") { ikon.classList.add("klar"); ikon.textContent = "✓"; }
+      else if (status === "pagar" || s.n === SIDA) { ikon.classList.add("pagar"); ikon.textContent = "•"; }
+      else if (status === "sparad") { ikon.classList.add("bokmarke"); ikon.textContent = "📌"; }
+      const a = document.createElement("a");
+      a.href = s.href;
+      a.textContent = (s.paus ? "⏸️ " : "") + s.n + ". " + s.titel;
+      if (s.n === SIDA) a.setAttribute("aria-current", "page");
+      li.appendChild(ikon);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+  }
+
+  function hamtaStatus(n) {
+    return localStorage.getItem(PREFIX + "sida" + n + "-status") || "ej_paborjad";
+  }
+
+  // Startlogik
+  function startaSidan() {
+    localStorage.setItem(PREFIX + "sida" + SIDA + "-status", "pagar");
+    if (!localStorage.getItem(PREFIX + "sida" + SIDA + "-tid-start")) {
+      localStorage.setItem(PREFIX + "sida" + SIDA + "-tid-start", Date.now());
+    }
+    byggSidlista();
+    uppdateraPoang();
+    aterbesokKoll();
+  }
+
+  function aterbesokKoll() {
+    const sparat = localStorage.getItem(PREFIX + "sida" + SIDA + "-svar");
+    if (sparat) {
+      document.querySelectorAll(".kontextkort").forEach(k => {
+        if (k.dataset.val === sparat) k.classList.add("vald");
+      });
+      document.getElementById("feedback").className = "feedback ok";
+      document.getElementById("feedback").textContent = "Du har redan valt: " + lasligKontext(sparat) + ". Du kan välja om eller gå vidare.";
+      document.getElementById("nastaBtn").disabled = false;
+    }
+  }
+
+  function lasligKontext(v) {
+    return { smink: "💄 Smink & skönhet", skidor: "🎿 Alpin skidåkning", tiktok: "🍝 TikTok-recept" }[v] || v;
+  }
+
+  function uppdateraPoang() {
+    let summa = 0;
+    sidor.forEach(s => {
+      const p = parseInt(localStorage.getItem(PREFIX + "sida" + s.n + "-poang") || "0", 10);
+      if (!isNaN(p)) summa += p;
+    });
+    document.getElementById("poangSiffra").textContent = summa;
+    localStorage.setItem(PREFIX + "total-poang", summa);
+  }
+
+  // Kontextval-klick
+  document.querySelectorAll(".kontextkort").forEach(kort => {
+    kort.addEventListener("click", () => valjKontext(kort));
+    kort.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); valjKontext(kort); }
+    });
+  });
+
+  function valjKontext(kort) {
+    document.querySelectorAll(".kontextkort").forEach(k => k.classList.remove("vald"));
+    kort.classList.add("vald");
+    const val = kort.dataset.val;
+    localStorage.setItem(PREFIX + "kontext", val);
+    localStorage.setItem(PREFIX + "sida" + SIDA + "-svar", val);
+    localStorage.setItem(PREFIX + "sida" + SIDA + "-tid-svar", Date.now());
+    // Ge 1 poäng för att ha valt (mjuk gamification, kopplat till framsteg)
+    localStorage.setItem(PREFIX + "sida" + SIDA + "-poang", "1");
+    const fb = document.getElementById("feedback");
+    fb.className = "feedback ok";
+    fb.textContent = "✓ Fint val! Vi räknar i " + lasligKontext(val) + "-världen från och med nästa sida.";
+    document.getElementById("nastaBtn").disabled = false;
+    uppdateraPoang();
+  }
+
+  // Nästa
+  document.getElementById("nastaBtn").addEventListener("click", () => {
+    localStorage.setItem(PREFIX + "sida" + SIDA + "-status", "klar");
+    localStorage.setItem(PREFIX + "senaste-sida", SIDA);
+    window.location.href = "sida-02.html";
+  });
+
+  // Pausmodal
+  function oppnaPaus() {
+    document.getElementById("pausModal").classList.add("open");
+    document.getElementById("pausInnehall").textContent = "";
+  }
+  function stangPaus() { document.getElementById("pausModal").classList.remove("open"); }
+  const gator = [
+    "Gåta: Vilket ord blir baklänges samma sak? (Exempel: ANNA, OTTO, KAJAK)",
+    "Gåta: Om det är 3 äpplen och du tar bort 2 — hur många har du? (Svar: 2!)",
+    "Gåta: Jag har nycklar men inga lås, rum men inga fönster. Vad är jag? (Svar: ett piano)"
+  ];
+  const rorelser = [
+    "Res dig upp. Sträck armarna rakt upp i 10 sek. Rulla axlarna 5 gånger bakåt. Skaka händerna.",
+    "Gå 15 steg på stället. Hoppa 5 små hopp. Rör tårna 3 gånger. Ta ett djupt andetag."
+  ];
+  const andning = [
+    "Andas in i 4 sek 👃 → håll i 4 sek 💭 → andas ut i 6 sek 🌬️. Upprepa 3 gånger."
+  ];
+  function startaPaus(typ) {
+    const innehall = document.getElementById("pausInnehall");
+    let text = "";
+    if (typ === "quiz") text = gator[Math.floor(Math.random() * gator.length)];
+    else if (typ === "rorelse") text = rorelser[Math.floor(Math.random() * rorelser.length)];
+    else if (typ === "andning") text = andning[0];
+    innehall.innerHTML = '<div style="background: var(--fokus); padding: 14px; border-radius: 8px;">' + text + '</div>';
+  }
+
+  function rensaHistorik() {
+    if (!confirm("Är du säker? All din progress för den här modulen försvinner.")) return;
+    Object.keys(localStorage).forEach(k => { if (k.startsWith(PREFIX)) localStorage.removeItem(k); });
+    location.reload();
+  }
+
+  startaSidan();
+</script>
+</body>
+</html>

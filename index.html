@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dina pengar &amp; dina rättigheter — översikt</title>
+<style>
+  :root{--bg:#F7F5F0;--bg-kort:#FFFFFF;--text:#3D3D3D;--text-muted:#6B6B6B;--accent:#7BA7A7;--accent-dark:#6B9797;--accent-2:#B5C9A1;--kant:#E0DDD5;--fokus:#E8F0E8;--fel:#C4956A;--ok:#8FB590;--font:Verdana,"Segoe UI",sans-serif;--r:12px;--sh:0 1px 3px rgba(0,0,0,.06);--dur:150ms}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{font-family:var(--font);font-size:16px;line-height:1.8;letter-spacing:.02em;color:var(--text);background:var(--bg)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  .wrap{max-width:880px;margin:0 auto;padding:32px 24px}
+  header{text-align:center;margin-bottom:32px}
+  h1{font-size:28px;margin:0 0 8px}
+  .undertitel{color:var(--text-muted);font-size:16px;margin:0}
+  .karta{background:var(--bg-kort);border:1px solid var(--kant);border-radius:var(--r);padding:24px;box-shadow:var(--sh);margin-bottom:24px}
+  .karta h2{font-size:18px;margin:0 0 16px;color:var(--accent-dark)}
+  .sidlist{list-style:none;padding:0;margin:0}
+  .sidlist li{display:flex;align-items:center;gap:14px;padding:12px;border-radius:8px;margin-bottom:6px;background:var(--bg);transition:background var(--dur) ease-in-out}
+  .sidlist li:hover{background:var(--fokus)}
+  .sidlist li a{color:var(--text);text-decoration:none;flex:1;font-size:15px}
+  .sidlist li a:hover{color:var(--accent-dark)}
+  .sidlist li.aktiv{background:var(--fokus);border-left:4px solid var(--accent);font-weight:bold}
+  .sidlist .niva{font-size:11px;background:var(--accent-2);color:#3D5533;padding:2px 8px;border-radius:10px;letter-spacing:.05em}
+  .sidlist .paus{font-size:11px;background:var(--fokus);color:var(--accent-dark);padding:2px 8px;border-radius:10px}
+  .status-ikon{width:24px;height:24px;border-radius:50%;border:2px solid var(--kant);background:var(--bg-kort);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;color:var(--text-muted);font-weight:bold}
+  .status-ikon.klar{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .status-ikon.pagar{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .status-ikon.bokmarke{background:var(--fel);color:#fff;border-color:var(--fel)}
+  .oversikt{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+  .stat-kort{background:var(--bg-kort);border:1px solid var(--kant);border-radius:var(--r);padding:18px;text-align:center;box-shadow:var(--sh)}
+  .stat-siffra{font-size:32px;font-weight:bold;color:var(--accent-dark)}
+  .stat-text{font-size:13px;color:var(--text-muted);margin-top:4px}
+  .knapprad{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+  .knapp{border:none;border-radius:20px;padding:12px 24px;background:var(--accent);color:#fff;font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block;min-height:44px;transition:background var(--dur) ease-in-out}
+  .knapp:hover{background:var(--accent-dark)}
+  .knapp.sekundar{background:transparent;color:var(--accent-dark);border:1.5px solid var(--accent)}
+  .knapp.sekundar:hover{background:var(--fokus)}
+  .liten-text{font-size:13px;color:var(--text-muted)}
+  .rensa-rad{margin-top:24px;text-align:center}
+  .rensa-lank{font-size:12px;color:var(--text-muted);background:none;border:none;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📚 Dina pengar &amp; dina rättigheter</h1>
+    <p class="undertitel">Hem- och konsumentkunskap · Esther · Åk 6</p>
+  </header>
+
+  <div class="oversikt">
+    <div class="stat-kort"><div class="stat-siffra" id="klaraSidor">0</div><div class="stat-text">sidor klara av 13</div></div>
+    <div class="stat-kort"><div class="stat-siffra" id="totalPoang">0</div><div class="stat-text">poäng totalt</div></div>
+    <div class="stat-kort"><div class="stat-siffra" id="bokmarken">0</div><div class="stat-text">sparade sidor</div></div>
+  </div>
+
+  <div class="karta">
+    <h2>📋 Alla sidor i ordning</h2>
+    <ul class="sidlist" id="sidlist"></ul>
+  </div>
+
+  <div class="knapprad">
+    <a class="knapp" id="fortsattBtn" href="sida-01.html">Börja från början →</a>
+    <a class="knapp sekundar" href="analys.html">📊 Se min statistik</a>
+  </div>
+
+  <div class="rensa-rad">
+    <button class="rensa-lank" onclick="rensaHistorik()">Rensa all historik</button>
+  </div>
+</div>
+
+<script>
+  const PREFIX="esther-hkk-ekonomi-v2-";
+  const sidor=[{n:1,titel:"Välkommen & välj spår",href:"sida-01.html",niva:"Start"},{n:2,titel:"Öppet köp ≠ Bytesrätt",href:"sida-02.html",niva:"E"},{n:3,titel:"Därför sparar jag kvitton",href:"sida-03.html",niva:"E"},{n:4,titel:"Fel på varan – reklamera",href:"sida-04.html",niva:"C"},{n:5,titel:"PAUS",href:"sida-05.html",paus:true},{n:6,titel:"Ångerrätten – 14 dagar",href:"sida-06.html",niva:"E"},{n:7,titel:"När gäller inte ångerrätten?",href:"sida-07.html",niva:"C"},{n:8,titel:"Säker betalning online",href:"sida-08.html",niva:"E"},{n:9,titel:"Jämför betalningssätt",href:"sida-09.html",niva:"C"},{n:10,titel:"PAUS",href:"sida-10.html",paus:true},{n:11,titel:"ARN – när summan är stor",href:"sida-11.html",niva:"C"},{n:12,titel:"Stulet kort eller mobil",href:"sida-12.html",niva:"C"},{n:13,titel:"Skriv själv",href:"sida-13.html",niva:"A"}];
+  function hamtaStatus(n){return localStorage.getItem(PREFIX+"sida"+n+"-status")||"ej_paborjad"}
+  function bygg(){const ul=document.getElementById("sidlist");const senaste=parseInt(localStorage.getItem(PREFIX+"senaste-sida")||"0",10);let nastaOpaborjad=null;sidor.forEach(s=>{const status=hamtaStatus(s.n);const li=document.createElement("li");const ikon=document.createElement("span");ikon.className="status-ikon";ikon.setAttribute("aria-hidden","true");if(status==="klar"){ikon.classList.add("klar");ikon.textContent="✓"}else if(status==="pagar"){ikon.classList.add("pagar");ikon.textContent="•"}else if(status==="sparad"){ikon.classList.add("bokmarke");ikon.textContent="📌"}else{ikon.textContent=s.n}const a=document.createElement("a");a.href=s.href;a.textContent=(s.paus?"⏸️ ":"")+s.n+". "+s.titel;li.appendChild(ikon);li.appendChild(a);if(s.paus){const tag=document.createElement("span");tag.className="paus";tag.textContent="paus";li.appendChild(tag)}else if(s.niva){const tag=document.createElement("span");tag.className="niva";tag.textContent="Nivå "+s.niva;li.appendChild(tag)}ul.appendChild(li);if(status==="ej_paborjad"&&!nastaOpaborjad)nastaOpaborjad=s});if(nastaOpaborjad){const btn=document.getElementById("fortsattBtn");btn.href=nastaOpaborjad.href;btn.textContent="Fortsätt på sida "+nastaOpaborjad.n+" →"}else if(senaste>0&&senaste<13){const btn=document.getElementById("fortsattBtn");const nasta=sidor.find(x=>x.n===senaste+1)||sidor[0];btn.href=nasta.href;btn.textContent="Fortsätt på sida "+nasta.n+" →"}else{const klart=sidor.every(s=>hamtaStatus(s.n)==="klar");if(klart){const btn=document.getElementById("fortsattBtn");btn.textContent="🎉 Du är helt klar!";btn.href="analys.html"}}}
+  function uppdateraOversikt(){const klara=sidor.filter(s=>hamtaStatus(s.n)==="klar").length;const sparade=sidor.filter(s=>hamtaStatus(s.n)==="sparad").length;let poang=0;sidor.forEach(s=>{const p=parseInt(localStorage.getItem(PREFIX+"sida"+s.n+"-poang")||"0",10);if(!isNaN(p))poang+=p});document.getElementById("klaraSidor").textContent=klara;document.getElementById("totalPoang").textContent=poang;document.getElementById("bokmarken").textContent=sparade}
+  function rensaHistorik(){if(!confirm("Är du säker? All progress försvinner."))return;Object.keys(localStorage).forEach(k=>{if(k.startsWith(PREFIX))localStorage.removeItem(k)});location.reload()}
+  bygg();uppdateraOversikt();
+</script>
+</body>
+</html>

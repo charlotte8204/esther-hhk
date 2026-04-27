@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sida 11 – ARN | Dina pengar &amp; dina rättigheter</title>
+<style>
+  :root{--bg:#F7F5F0;--bg-kort:#FFFFFF;--text:#3D3D3D;--text-muted:#6B6B6B;--accent:#7BA7A7;--accent-dark:#6B9797;--accent-2:#B5C9A1;--kant:#E0DDD5;--fokus:#E8F0E8;--fel:#C4956A;--ok:#8FB590;--font:Verdana,"Segoe UI",sans-serif;--r:12px;--sh:0 1px 3px rgba(0,0,0,.06);--dur:150ms}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{font-family:var(--font);font-size:16px;line-height:1.8;letter-spacing:.02em;color:var(--text);background:var(--bg)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  .layout{display:grid;grid-template-columns:240px 1fr 240px;gap:24px;max-width:1200px;margin:0 auto;padding:24px;min-height:100vh}
+  @media (max-width:1024px){.layout{grid-template-columns:1fr}.sidebar{order:2}.main{order:1}}
+  .sidebar{background:var(--bg-kort);border:1px solid var(--kant);border-radius:var(--r);padding:20px;box-shadow:var(--sh);height:fit-content;position:sticky;top:24px}
+  .sidebar h3{font-size:14px;margin:0 0 12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+  .sidlista{list-style:none;margin:0;padding:0}
+  .sidlista li{padding:8px 10px;border-radius:8px;margin-bottom:4px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .sidlista li a{color:var(--text);text-decoration:none;flex:1}
+  .sidlista li:hover{background:var(--fokus)}
+  .sidlista li.aktiv{background:var(--fokus);border-left:3px solid var(--accent);font-weight:bold}
+  .status-ikon{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--kant);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+  .status-ikon.klar{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .status-ikon.pagar{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .status-ikon.bokmarke{background:var(--fel);color:#fff;border-color:var(--fel)}
+  .main{background:var(--bg-kort);border:1px solid var(--kant);border-radius:var(--r);padding:24px;box-shadow:var(--sh);max-width:680px;margin:0 auto}
+  .main h1{font-size:22px;margin:0 0 8px}.main h2{font-size:18px;margin:24px 0 12px}
+  .sidnummer{display:inline-block;background:var(--fokus);color:var(--accent-dark);padding:2px 10px;border-radius:12px;font-size:13px;margin-bottom:8px}
+  p{margin:0 0 16px;max-width:60ch}strong{color:var(--accent-dark)}
+  .niva-markor{display:inline-block;font-size:11px;background:var(--accent-2);color:#3D5533;padding:1px 8px;border-radius:10px;margin-left:6px;letter-spacing:.05em}
+  .mal-box{background:var(--fokus);border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px;margin:20px 0 24px}
+  .mal-box p{margin:0}.mal-box .mal-rubrik{font-size:13px;color:var(--accent-dark);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;font-weight:bold}
+  .info-rad{display:flex;gap:12px;background:#FFFBF4;border:1px solid var(--kant);border-radius:8px;padding:14px 16px;margin:14px 0}
+  .info-rad .ikon{font-size:24px;flex-shrink:0}
+  .info-rad p{margin:0;font-size:14px;line-height:1.6}
+  .berattelse{background:#FBF6EC;border-left:4px solid var(--accent-2);padding:14px 18px;border-radius:8px;margin:18px 0;font-size:14px;line-height:1.6}
+  .berattelse strong{color:var(--text)}
+  .lucka-ram{background:var(--fokus);padding:18px 20px;border-radius:8px;margin:20px 0;text-align:center}
+  .lucka-fraga{font-size:16px;margin-bottom:14px;line-height:1.5}
+  .lucka-input{font-family:var(--font);font-size:24px;text-align:center;width:140px;padding:8px 4px;border:2px solid var(--kant);border-radius:8px;background:#fff;color:var(--text);font-weight:bold}
+  .lucka-input:focus{border-color:var(--accent);outline:none}
+  .lucka-input.ratt{border-color:var(--ok);background:#F0F6F0;color:#4F6B4F}
+  .lucka-input.fel{border-color:var(--fel);background:#FBF2E8}
+  .feedback{padding:12px 16px;border-radius:8px;margin:16px 0;font-size:14px;min-height:1.5em}
+  .feedback.ok{background:#F0F6F0;border-left:4px solid var(--ok);color:#4F6B4F}
+  .feedback.mjuk{background:#FBF2E8;border-left:4px solid var(--fel);color:#7F5A34}
+  .feedback:empty{display:none}
+  .ledtrad-ram{margin-top:18px;padding:14px;background:var(--bg);border-radius:8px;border:1px dashed var(--kant)}
+  .ledtrad-ram h4{margin:0 0 8px;font-size:14px;color:var(--text-muted)}
+  .ledtrad-btn{background:transparent;border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:16px;padding:8px 16px;font-family:var(--font);font-size:13px;cursor:pointer;min-height:36px}
+  .ledtrad-btn:hover{background:var(--fokus)}
+  .ledtrad-text{margin-top:10px;padding:10px 12px;background:#FFFBF4;border-radius:8px;font-size:14px;line-height:1.6}
+  .knapprad{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--kant);flex-wrap:wrap}
+  .knapp{border:none;border-radius:20px;padding:12px 24px;background:var(--accent);color:#fff;font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;min-height:44px;min-width:44px;transition:background var(--dur) ease-in-out}
+  .knapp:hover{background:var(--accent-dark)}
+  .knapp:disabled{background:var(--kant);color:var(--text-muted);cursor:not-allowed}
+  .knapp.sekundar{background:transparent;color:var(--accent-dark);border:1.5px solid var(--accent)}
+  .knapp.sekundar:hover{background:var(--fokus)}
+  .knapp.liten{padding:8px 14px;font-size:13px;min-height:36px}
+  .tips-box{background:var(--fokus);border-radius:8px;padding:14px;margin-top:16px;font-size:13px;line-height:1.6}
+  .tips-box strong{display:block;margin-bottom:4px;font-size:13px}
+  .poang{background:var(--bg-kort);border:1px solid var(--kant);border-radius:8px;padding:12px;margin-top:16px;text-align:center}
+  .poang-siffra{font-size:24px;font-weight:bold;color:var(--accent-dark)}
+  .poang-text{font-size:12px;color:var(--text-muted)}
+  .progress-vaag{margin-top:10px;height:8px;background:var(--kant);border-radius:4px;overflow:hidden}
+  .progress-fyll{height:100%;background:var(--ok)}
+  .nu-sedan{background:var(--bg-kort);border:1px solid var(--kant);border-radius:8px;padding:12px;margin-top:16px;font-size:13px}
+  .nu-sedan .rad{margin-bottom:6px}.nu-sedan .rad strong{color:var(--accent-dark);display:inline-block;width:54px}
+  .modal-bakgrund{display:none;position:fixed;inset:0;background:rgba(61,61,61,.55);z-index:100;align-items:center;justify-content:center;padding:20px}
+  .modal-bakgrund.open{display:flex}
+  .modal{background:var(--bg-kort);border-radius:var(--r);padding:28px;max-width:460px;width:100%;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+  .modal h2{margin:0 0 16px}
+  .liten-text{font-size:13px;color:var(--text-muted)}
+  .rensa-rad{margin-top:20px;text-align:center}
+  .rensa-lank{font-size:12px;color:var(--text-muted);background:none;border:none;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" aria-label="Sidöversikt">
+    <h3>Din resa</h3>
+    <ul class="sidlista" id="sidlista"></ul>
+    <div class="rensa-rad"><button class="rensa-lank" onclick="rensaHistorik()">Rensa historik</button></div>
+  </aside>
+
+  <main class="main" aria-labelledby="huvudrubrik">
+    <span class="sidnummer">Sida 11 av 13 <span class="niva-markor">Nivå C</span></span>
+    <h1 id="huvudrubrik">ARN — när företaget inte vill lyssna ⚖️</h1>
+
+    <div class="mal-box">
+      <div class="mal-rubrik">Efter den här sidan kan du</div>
+      <p>…veta vid vilket lägsta belopp du kan vända dig till ARN för hjälp.</p>
+    </div>
+
+    <p>Ibland kommer du och företaget inte överens. Då kan du göra en anmälan till <strong>ARN</strong> — Allmänna reklamationsnämnden. Det är gratis. ARN tittar på fallet och ger en rekommendation om vem som har rätt.</p>
+
+    <div class="info-rad">
+      <span class="ikon" aria-hidden="true">💰</span>
+      <p>För att ARN ska ta upp ditt ärende måste varan eller tjänsten ha kostat <strong>minst 500 kr</strong>. Är det billigare får du oftast vända dig till Konsumentvägledaren i din kommun.</p>
+    </div>
+
+    <div class="berattelse">
+      <strong>Sann historia: ARN gav Kalle rätt</strong><br>
+      Kalle hyrde skidor på Fjällhotellet. När han åkte fick han bakvikt i ett gupp och skidorna lossnade — den ena bröts mitt av. Uthyraren krävde 1 500 kr för "vårdslöshet". Kalle ansåg att det var en olyckshändelse — och anmälde till ARN. ARN gav Kalle rätt. Uthyraren betalade tillbaka pengarna.
+    </div>
+
+    <div class="lucka-ram">
+      <p class="lucka-fraga">Vilken summa måste varan/tjänsten <strong>minst</strong> kosta för att ARN ska behandla ditt ärende?</p>
+      <input type="text" id="lucka" class="lucka-input" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Skriv summan i kronor">
+      <span style="font-size:18px;color:var(--text-muted);margin-left:8px;">kr</span>
+      <div style="margin-top:14px;">
+        <button class="knapp liten" id="kontrollBtn">Kontrollera</button>
+      </div>
+    </div>
+
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+    <div class="ledtrad-ram">
+      <h4>Behöver du en knuff?</h4>
+      <button class="ledtrad-btn" id="ledtradBtn">Visa ledtråd 1</button>
+      <div id="ledtradLista"></div>
+    </div>
+
+    <div class="knapprad">
+      <button class="knapp sekundar liten" onclick="sparaOchVidare()">📌 Spara &amp; kom tillbaka</button>
+      <button class="knapp" id="nastaBtn" disabled>Nästa →</button>
+    </div>
+
+    <p class="liten-text" style="margin-top:24px;">📝 Talet står tydligt i informationsrutan med 💰. Läs den en gång till om du behöver.</p>
+  </main>
+
+  <aside class="sidebar" aria-label="Verktyg">
+    <h3>Dina verktyg</h3>
+    <button class="knapp sekundar" style="width:100%;" onclick="oppnaPaus()">⏸️ Pausa</button>
+    <div class="poang" aria-live="polite">
+      <div class="poang-siffra" id="poangSiffra">0</div>
+      <div class="poang-text">poäng i dag</div>
+      <div class="progress-vaag"><div class="progress-fyll" id="progressFyll" style="width:84%;"></div></div>
+    </div>
+    <div class="nu-sedan">
+      <div class="rad"><strong>Nu:</strong> ARN</div>
+      <div class="rad"><strong>Sedan:</strong> Stulet kort/mobil</div>
+    </div>
+    <div class="tips-box"><strong>💡 Skriv siffrorna</strong>Bara t.ex. "200" — inte "200 kr".</div>
+  </aside>
+</div>
+
+<div class="modal-bakgrund" id="pausModal" role="dialog" aria-modal="true" aria-labelledby="pausTitel">
+  <div class="modal"><h2 id="pausTitel">⏸️ Ta en paus</h2>
+    <p style="margin:0 0 16px;">Välj vad du vill göra:</p>
+    <div style="display:grid;gap:10px;margin-bottom:20px;">
+      <button class="knapp sekundar" onclick="startaPaus('quiz')">🧠 Klurig gåta</button>
+      <button class="knapp sekundar" onclick="startaPaus('rorelse')">🤸 Rörelse</button>
+      <button class="knapp sekundar" onclick="startaPaus('andning')">🌬️ Djupandning</button>
+    </div>
+    <div id="pausInnehall" style="min-height:60px;margin-bottom:16px;"></div>
+    <div style="text-align:right;"><button class="knapp" onclick="stangPaus()">Jag är tillbaka</button></div>
+  </div>
+</div>
+
+<script>
+  const PREFIX="esther-hkk-ekonomi-v2-";const SIDA=11;
+  const sidor=[{n:1,titel:"Välkommen & välj spår",href:"sida-01.html"},{n:2,titel:"Öppet köp ≠ Bytesrätt",href:"sida-02.html"},{n:3,titel:"Därför sparar jag kvitton",href:"sida-03.html"},{n:4,titel:"Fel på varan – reklamera",href:"sida-04.html"},{n:5,titel:"PAUS",href:"sida-05.html",paus:true},{n:6,titel:"Ångerrätten – 14 dagar",href:"sida-06.html"},{n:7,titel:"När gäller inte ångerrätten?",href:"sida-07.html"},{n:8,titel:"Säker betalning online",href:"sida-08.html"},{n:9,titel:"Jämför betalningssätt",href:"sida-09.html"},{n:10,titel:"PAUS",href:"sida-10.html",paus:true},{n:11,titel:"ARN – när summan är stor",href:"sida-11.html"},{n:12,titel:"Stulet kort eller mobil",href:"sida-12.html"},{n:13,titel:"Skriv själv",href:"sida-13.html"}];
+  const RATT_VARIANTER=["500","femhundra"];
+  const ledtradar=[
+    "Talet är ett rund hundratal — det slutar på två nollor.",
+    "Leta efter siffror i informationsrutan med 💰. Det enda talet där är svaret.",
+    "Du har redan sett talet en gång — leta efter det enda heltalet i texten ovanför uppgiften."
+  ];
+  let forsok=0,anvandaLedtradar=0,nuvarandeLedtrad=0;
+  function hamtaStatus(n){return localStorage.getItem(PREFIX+"sida"+n+"-status")||"ej_paborjad"}
+  function byggSidlista(){const ul=document.getElementById("sidlista");sidor.forEach(s=>{const status=hamtaStatus(s.n);const li=document.createElement("li");if(s.n===SIDA)li.classList.add("aktiv");const ikon=document.createElement("span");ikon.className="status-ikon";ikon.setAttribute("aria-hidden","true");if(status==="klar"){ikon.classList.add("klar");ikon.textContent="✓"}else if(s.n===SIDA){ikon.classList.add("pagar");ikon.textContent="•"}else if(status==="sparad"){ikon.classList.add("bokmarke");ikon.textContent="📌"}const a=document.createElement("a");a.href=s.href;a.textContent=(s.paus?"⏸️ ":"")+s.n+". "+s.titel;if(s.n===SIDA)a.setAttribute("aria-current","page");li.appendChild(ikon);li.appendChild(a);ul.appendChild(li)})}
+  function uppdateraPoang(){let summa=0;sidor.forEach(s=>{const p=parseInt(localStorage.getItem(PREFIX+"sida"+s.n+"-poang")||"0",10);if(!isNaN(p))summa+=p});document.getElementById("poangSiffra").textContent=summa;localStorage.setItem(PREFIX+"total-poang",summa);const klara=sidor.filter(s=>localStorage.getItem(PREFIX+"sida"+s.n+"-status")==="klar").length;const pct=Math.max(84,Math.round(10+(klara/sidor.length)*90));document.getElementById("progressFyll").style.width=pct+"%"}
+  function kontrolleraSvar(){const v=document.getElementById("lucka").value.trim().toLowerCase().replace(/\s+/g," ").replace(" kr","");forsok++;const fb=document.getElementById("feedback");const inp=document.getElementById("lucka");if(RATT_VARIANTER.includes(v)){inp.classList.add("ratt");inp.classList.remove("fel");inp.disabled=true;fb.className="feedback ok";fb.innerHTML="🎉 <strong>Helt rätt!</strong> Vid 500 kr eller mer kan ARN ta upp ditt ärende. Under 500 kr — hör av dig till Konsumentvägledaren i kommunen istället.";document.getElementById("nastaBtn").disabled=false;localStorage.setItem(PREFIX+"sida"+SIDA+"-svar","500");localStorage.setItem(PREFIX+"sida"+SIDA+"-forsok",forsok);localStorage.setItem(PREFIX+"sida"+SIDA+"-ledtradar",anvandaLedtradar);localStorage.setItem(PREFIX+"sida"+SIDA+"-tid-svar",Date.now());localStorage.setItem(PREFIX+"sida"+SIDA+"-poang","2");uppdateraPoang()}else{inp.classList.add("fel");fb.className="feedback mjuk";fb.textContent="Inte riktigt. Läs informationsrutan med 💰 ovan en gång till — talet finns där."}}
+  function visaNastaLedtrad(){if(nuvarandeLedtrad>=ledtradar.length)return;const lista=document.getElementById("ledtradLista");const div=document.createElement("div");div.className="ledtrad-text";div.innerHTML="<strong>Ledtråd "+(nuvarandeLedtrad+1)+":</strong> "+ledtradar[nuvarandeLedtrad];lista.appendChild(div);nuvarandeLedtrad++;anvandaLedtradar=nuvarandeLedtrad;const btn=document.getElementById("ledtradBtn");if(nuvarandeLedtrad>=ledtradar.length){btn.disabled=true;btn.textContent="Inga fler ledtrådar"}else{btn.textContent="Behöver du mer hjälp? Visa ledtråd "+(nuvarandeLedtrad+1)}}
+  function aterbesokKoll(){const sv=localStorage.getItem(PREFIX+"sida"+SIDA+"-svar");if(sv){document.getElementById("lucka").value=sv;document.getElementById("feedback").className="feedback ok";document.getElementById("feedback").textContent="Du har redan svarat. Du kan gå vidare eller svara om.";document.getElementById("nastaBtn").disabled=false}}
+  function sparaOchVidare(){localStorage.setItem(PREFIX+"sida"+SIDA+"-status","sparad");window.location.href="sida-12.html"}
+  document.getElementById("kontrollBtn").addEventListener("click",kontrolleraSvar);
+  document.getElementById("lucka").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();kontrolleraSvar()}});
+  document.getElementById("ledtradBtn").addEventListener("click",visaNastaLedtrad);
+  document.getElementById("nastaBtn").addEventListener("click",()=>{localStorage.setItem(PREFIX+"sida"+SIDA+"-status","klar");localStorage.setItem(PREFIX+"senaste-sida",SIDA);window.location.href="sida-12.html"});
+  function oppnaPaus(){document.getElementById("pausModal").classList.add("open");document.getElementById("pausInnehall").textContent=""}
+  function stangPaus(){document.getElementById("pausModal").classList.remove("open")}
+  const gator=["Vad blir vått när det torkar? (Handduk!)","Vilket ord blir samma baklänges? (T.ex. ANNA, OTTO, KAJAK)"];
+  const rorelser=["Res dig. Sträck armarna upp 10 sek. Skaka händerna.","Gå 15 steg på stället. Hoppa 5 hopp."];
+  const andning=["Andas in 4 sek 👃 → håll 4 sek 💭 → ut 6 sek 🌬️. Upprepa 3 ggr."];
+  function startaPaus(typ){const i=document.getElementById("pausInnehall");let t="";if(typ==="quiz")t=gator[Math.floor(Math.random()*gator.length)];else if(typ==="rorelse")t=rorelser[Math.floor(Math.random()*rorelser.length)];else t=andning[0];i.innerHTML='<div style="background:var(--fokus);padding:14px;border-radius:8px;">'+t+'</div>'}
+  function rensaHistorik(){if(!confirm("Är du säker? All progress försvinner."))return;Object.keys(localStorage).forEach(k=>{if(k.startsWith(PREFIX))localStorage.removeItem(k)});location.reload()}
+  localStorage.setItem(PREFIX+"sida"+SIDA+"-status","pagar");if(!localStorage.getItem(PREFIX+"sida"+SIDA+"-tid-start"))localStorage.setItem(PREFIX+"sida"+SIDA+"-tid-start",Date.now());byggSidlista();uppdateraPoang();aterbesokKoll();
+</script>
+</body>
+</html>

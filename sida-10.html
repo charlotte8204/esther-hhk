@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sida 10 – PAUS | Dina pengar &amp; dina rättigheter</title>
+<style>
+  :root{--bg:#F7F5F0;--bg-kort:#FFFFFF;--text:#3D3D3D;--text-muted:#6B6B6B;--accent:#7BA7A7;--accent-dark:#6B9797;--accent-2:#B5C9A1;--kant:#E0DDD5;--fokus:#E8F0E8;--fel:#C4956A;--ok:#8FB590;--font:Verdana,"Segoe UI",sans-serif;--r:12px;--sh:0 1px 3px rgba(0,0,0,.06);--dur:150ms}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{font-family:var(--font);font-size:16px;line-height:1.8;letter-spacing:.02em;color:var(--text);background:var(--bg)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  .layout{display:grid;grid-template-columns:240px 1fr 240px;gap:24px;max-width:1200px;margin:0 auto;padding:24px;min-height:100vh}
+  @media (max-width:1024px){.layout{grid-template-columns:1fr}.sidebar{order:2}.main{order:1}}
+  .sidebar{background:var(--bg-kort);border:1px solid var(--kant);border-radius:var(--r);padding:20px;box-shadow:var(--sh);height:fit-content;position:sticky;top:24px}
+  .sidebar h3{font-size:14px;margin:0 0 12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+  .sidlista{list-style:none;margin:0;padding:0}
+  .sidlista li{padding:8px 10px;border-radius:8px;margin-bottom:4px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .sidlista li a{color:var(--text);text-decoration:none;flex:1}
+  .sidlista li:hover{background:var(--fokus)}
+  .sidlista li.aktiv{background:var(--fokus);border-left:3px solid var(--accent);font-weight:bold}
+  .status-ikon{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--kant);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+  .status-ikon.klar{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .status-ikon.pagar{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .status-ikon.bokmarke{background:var(--fel);color:#fff;border-color:var(--fel)}
+  .main{background:var(--bg-kort);border:1px solid var(--kant);border-radius:var(--r);padding:32px 24px;box-shadow:var(--sh);max-width:680px;margin:0 auto;text-align:center}
+  .main h1{font-size:26px;margin:0 0 12px}
+  .stor-ikon{font-size:64px;margin:8px 0 16px;display:block}
+  p{margin:0 0 16px;max-width:60ch;margin-left:auto;margin-right:auto;text-align:center}
+  strong{color:var(--accent-dark)}
+  .pausval{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0;text-align:left}
+  @media (min-width:600px){.pausval{grid-template-columns:1fr 1fr 1fr}}
+  .pausknapp{background:var(--bg-kort);border:2px solid var(--kant);border-radius:12px;padding:20px 16px;cursor:pointer;font-family:var(--font);font-size:14px;color:var(--text);text-align:center;line-height:1.5;transition:all var(--dur) ease-in-out;min-height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+  .pausknapp:hover{border-color:var(--accent);background:var(--fokus)}
+  .pausknapp .ikon{font-size:32px}
+  .pausknapp.aktiv{border-color:var(--ok);background:#F0F6F0}
+  .pausinnehall{background:var(--fokus);border-radius:12px;padding:24px;margin:20px 0;min-height:100px;font-size:16px;line-height:1.7;text-align:left;white-space:pre-wrap}
+  .pausinnehall:empty{display:none}
+  .knapprad{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--kant);flex-wrap:wrap}
+  .knapp{border:none;border-radius:20px;padding:12px 24px;background:var(--accent);color:#fff;font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
+  .knapp:hover{background:var(--accent-dark)}
+  .knapp.sekundar{background:transparent;color:var(--accent-dark);border:1.5px solid var(--accent)}
+  .knapp.sekundar:hover{background:var(--fokus)}
+  .tips-box{background:var(--fokus);border-radius:8px;padding:14px;margin-top:16px;font-size:13px;line-height:1.6}
+  .tips-box strong{display:block;margin-bottom:4px;font-size:13px}
+  .poang{background:var(--bg-kort);border:1px solid var(--kant);border-radius:8px;padding:12px;margin-top:16px;text-align:center}
+  .poang-siffra{font-size:24px;font-weight:bold;color:var(--accent-dark)}
+  .poang-text{font-size:12px;color:var(--text-muted)}
+  .progress-vaag{margin-top:10px;height:8px;background:var(--kant);border-radius:4px;overflow:hidden}
+  .progress-fyll{height:100%;background:var(--ok)}
+  .nu-sedan{background:var(--bg-kort);border:1px solid var(--kant);border-radius:8px;padding:12px;margin-top:16px;font-size:13px}
+  .nu-sedan .rad{margin-bottom:6px}.nu-sedan .rad strong{color:var(--accent-dark);display:inline-block;width:54px}
+  .liten-text{font-size:13px;color:var(--text-muted)}
+  .rensa-rad{margin-top:20px;text-align:center}
+  .rensa-lank{font-size:12px;color:var(--text-muted);background:none;border:none;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" aria-label="Sidöversikt">
+    <h3>Din resa</h3>
+    <ul class="sidlista" id="sidlista"></ul>
+    <div class="rensa-rad"><button class="rensa-lank" onclick="rensaHistorik()">Rensa historik</button></div>
+  </aside>
+
+  <main class="main" aria-labelledby="huvudrubrik">
+    <span class="stor-ikon" aria-hidden="true">⏸️</span>
+    <h1 id="huvudrubrik">Andas — du är snart i mål!</h1>
+
+    <p>Du har klarat <strong>9 sidor</strong>. Bara 3 till. Vila lite, så går vi vidare till sista delen: <em>när något verkligen går fel</em>.</p>
+
+    <div class="pausval" role="group" aria-label="Välj paustyp">
+      <button class="pausknapp" data-typ="quiz" aria-label="Klurig gåta">
+        <span class="ikon" aria-hidden="true">🧠</span>
+        <span><strong>Klurig gåta</strong><br><span class="liten-text">Tänk på något helt annat</span></span>
+      </button>
+      <button class="pausknapp" data-typ="rorelse" aria-label="Rörelse">
+        <span class="ikon" aria-hidden="true">🤸</span>
+        <span><strong>Rörelse</strong><br><span class="liten-text">Sträck på dig</span></span>
+      </button>
+      <button class="pausknapp" data-typ="andning" aria-label="Djupandning">
+        <span class="ikon" aria-hidden="true">🌬️</span>
+        <span><strong>Djupandning</strong><br><span class="liten-text">Lugna ner pulsen</span></span>
+      </button>
+    </div>
+
+    <div class="pausinnehall" id="pausInnehall" role="status" aria-live="polite"></div>
+
+    <div class="knapprad">
+      <button class="knapp" id="nastaBtn">Jag är tillbaka — fortsätt →</button>
+    </div>
+
+    <p class="liten-text" style="margin-top:24px;">Du har också rätt att helt enkelt resa dig från datorn en stund. Pausen finns för dig.</p>
+  </main>
+
+  <aside class="sidebar" aria-label="Verktyg">
+    <h3>Dina verktyg</h3>
+    <div class="poang" aria-live="polite">
+      <div class="poang-siffra" id="poangSiffra">0</div>
+      <div class="poang-text">poäng i dag</div>
+      <div class="progress-vaag"><div class="progress-fyll" id="progressFyll" style="width:77%;"></div></div>
+    </div>
+    <div class="nu-sedan">
+      <div class="rad"><strong>Nu:</strong> ⏸️ Paus</div>
+      <div class="rad"><strong>Sedan:</strong> ARN — när summan är stor</div>
+    </div>
+    <div class="tips-box"><strong>💡 Tänk på</strong>3 sidor kvar. Du är nästan i mål.</div>
+  </aside>
+</div>
+
+<script>
+  const PREFIX="esther-hkk-ekonomi-v2-";const SIDA=10;
+  const sidor=[{n:1,titel:"Välkommen & välj spår",href:"sida-01.html"},{n:2,titel:"Öppet köp ≠ Bytesrätt",href:"sida-02.html"},{n:3,titel:"Därför sparar jag kvitton",href:"sida-03.html"},{n:4,titel:"Fel på varan – reklamera",href:"sida-04.html"},{n:5,titel:"PAUS",href:"sida-05.html",paus:true},{n:6,titel:"Ångerrätten – 14 dagar",href:"sida-06.html"},{n:7,titel:"När gäller inte ångerrätten?",href:"sida-07.html"},{n:8,titel:"Säker betalning online",href:"sida-08.html"},{n:9,titel:"Jämför betalningssätt",href:"sida-09.html"},{n:10,titel:"PAUS",href:"sida-10.html",paus:true},{n:11,titel:"ARN – när summan är stor",href:"sida-11.html"},{n:12,titel:"Stulet kort eller mobil",href:"sida-12.html"},{n:13,titel:"Skriv själv",href:"sida-13.html"}];
+  function hamtaStatus(n){return localStorage.getItem(PREFIX+"sida"+n+"-status")||"ej_paborjad"}
+  function byggSidlista(){const ul=document.getElementById("sidlista");sidor.forEach(s=>{const status=hamtaStatus(s.n);const li=document.createElement("li");if(s.n===SIDA)li.classList.add("aktiv");const ikon=document.createElement("span");ikon.className="status-ikon";ikon.setAttribute("aria-hidden","true");if(status==="klar"){ikon.classList.add("klar");ikon.textContent="✓"}else if(s.n===SIDA){ikon.classList.add("pagar");ikon.textContent="•"}else if(status==="sparad"){ikon.classList.add("bokmarke");ikon.textContent="📌"}const a=document.createElement("a");a.href=s.href;a.textContent=(s.paus?"⏸️ ":"")+s.n+". "+s.titel;if(s.n===SIDA)a.setAttribute("aria-current","page");li.appendChild(ikon);li.appendChild(a);ul.appendChild(li)})}
+  function uppdateraPoang(){let summa=0;sidor.forEach(s=>{const p=parseInt(localStorage.getItem(PREFIX+"sida"+s.n+"-poang")||"0",10);if(!isNaN(p))summa+=p});document.getElementById("poangSiffra").textContent=summa;localStorage.setItem(PREFIX+"total-poang",summa);const klara=sidor.filter(s=>localStorage.getItem(PREFIX+"sida"+s.n+"-status")==="klar").length;const pct=Math.max(77,Math.round(10+(klara/sidor.length)*90));document.getElementById("progressFyll").style.width=pct+"%"}
+  const gator=["Vilket ord blir samma baklänges? (T.ex. ANNA, OTTO, KAJAK)","Vad blir vått när det torkar? (Handduk!)","Jag har städer men inga hus, berg men ingen sten. Vad är jag? (En karta!)","Jag går men har inga ben. Jag har visare men inga händer. Vad är jag? (En klocka!)"];
+  const rorelser=["1) Res dig.\n2) Sträck armarna upp 10 sek.\n3) Rulla axlarna 5 ggr bakåt.\n4) Skaka händerna 5 sek.\n5) Sätt dig.","1) Gå 15 steg på stället.\n2) Hoppa 5 hopp.\n3) Rör tårna 3 ggr.\n4) Andas djupt.\n5) Sätt dig.","1) Stå med fötterna axelbrett.\n2) Sträck armarna ut 8 sek.\n3) Rulla huvudet höger 3 ggr, vänster 3 ggr.\n4) Lossa axlarna.\n5) Sätt dig."];
+  const andning=["Andas in 4 sek 👃 → håll 4 sek 💭 → ut 6 sek 🌬️.\n\nUpprepa 3 gånger.\n\nDetta lugnar pulsen och hjälper hjärnan att fokusera igen."];
+  document.querySelectorAll(".pausknapp").forEach(b=>{b.addEventListener("click",()=>{document.querySelectorAll(".pausknapp").forEach(x=>x.classList.remove("aktiv"));b.classList.add("aktiv");const t=b.dataset.typ;let txt="";if(t==="quiz")txt=gator[Math.floor(Math.random()*gator.length)];else if(t==="rorelse")txt=rorelser[Math.floor(Math.random()*rorelser.length)];else txt=andning[0];document.getElementById("pausInnehall").innerText=txt})});
+  document.getElementById("nastaBtn").addEventListener("click",()=>{localStorage.setItem(PREFIX+"sida"+SIDA+"-status","klar");localStorage.setItem(PREFIX+"sida"+SIDA+"-poang","1");localStorage.setItem(PREFIX+"senaste-sida",SIDA);window.location.href="sida-11.html"});
+  function rensaHistorik(){if(!confirm("Är du säker? All progress försvinner."))return;Object.keys(localStorage).forEach(k=>{if(k.startsWith(PREFIX))localStorage.removeItem(k)});location.reload()}
+  localStorage.setItem(PREFIX+"sida"+SIDA+"-status","pagar");if(!localStorage.getItem(PREFIX+"sida"+SIDA+"-tid-start"))localStorage.setItem(PREFIX+"sida"+SIDA+"-tid-start",Date.now());byggSidlista();uppdateraPoang();
+</script>
+</body>
+</html>
